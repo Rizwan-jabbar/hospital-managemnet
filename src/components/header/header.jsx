@@ -5,6 +5,11 @@ import { Link, NavLink } from 'react-router-dom';
 import loginUser from '../../assets/data/loginUser';
 
 const Header = () => {
+  const role = loginUser?.role || "user";
+  const isSuperAdmin = role === "super-admin";
+  const isDoctor = role === "doctor";
+  const isAssistant = role === "assistant";
+  const isUser = role === "user";
   const [isAdminDropdown, setAdminDropdown] = useState(false);
   const [isAssistantDropdown, setAssistantDropdown] = useState(false);
   const [isUserDropdown, setUserDropdown] = useState(false);
@@ -76,7 +81,7 @@ const Header = () => {
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center space-x-6">
           {/* Admins Dropdown */}
-          {loginUser.role === 'super-admin' && (
+          {(isSuperAdmin || isUser) && (
             <div
               ref={adminRef}
               className="relative"
@@ -88,17 +93,61 @@ const Header = () => {
               </button>
               {isAdminDropdown && (
                 <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
-                  <NavLink to='/doctorsList' className="block px-4 py-2 hover:bg-indigo-100">Total Doctors</NavLink>
-                  <NavLink to='/addDoctor' className="block px-4 py-2 hover:bg-indigo-100">Add Doctor</NavLink>
+                  <NavLink to='/doctorsList' className="block px-4 py-2 hover:bg-indigo-100">
+                  {isSuperAdmin ? 'doctors' : 'find a doctor'}
+                  </NavLink>
+                 {isSuperAdmin && (
+                    <div className="">
+                       <NavLink to='/addDoctor' className="block px-4 py-2 hover:bg-indigo-100">Add Doctor</NavLink>
                   <a href="#" className="block px-4 py-2 hover:bg-indigo-100">New Admins</a>
                   <a href="#" className="block px-4 py-2 hover:bg-indigo-100">Pending Admins</a>
+                    </div>
+                  )
+                 }
                 </div>
               )}
             </div>
           )}
 
+
+          {/* here my appoinents for users only */}
+
+         {/* Here My Appointments for users only */}
+{isUser && (
+  <div
+    ref={appointmentsRef}
+    className="relative"
+    onMouseEnter={() => handleMouseEnter('appointments')}
+    onMouseLeave={() => handleMouseLeave('appointments')}
+  >
+    <button className="flex items-center space-x-1 hover:text-indigo-600">
+      <FaCalendarAlt /> <span>Appointments</span>
+    </button>
+    {isAppointmentsDropdown && (
+      <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
+        <Link
+          to="/myAppointments"
+          className="block px-4 py-2 hover:bg-indigo-100"
+        >
+          My Appointments
+        </Link>
+        <Link
+          to="/bookAppointment"
+          className="block px-4 py-2 hover:bg-indigo-100"
+        >
+          Book Appointment
+        </Link>
+      </div>
+    )}
+  </div>
+)}
+
+
           {/* Assistants Dropdown */}
-          <div
+          {
+            isDoctor && (
+
+              <div
             ref={assistantRef}
             className="relative"
             onMouseEnter={() => handleMouseEnter('assistant')}
@@ -110,14 +159,21 @@ const Header = () => {
             {isAssistantDropdown && (
               <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
                 <Link to='/assistantsList' className="block px-4 py-2 hover:bg-indigo-100">
-                  {loginUser.role === 'super-admin' ? 'Assistants' : 'My Assistant'}
+                  My Assistant
                 </Link>
               </div>
             )}
           </div>
 
-          {/* Users Dropdown */}
-          <div
+            )
+          }
+          
+
+          {/* patients Dropdown */}
+          {
+            (isDoctor || isAssistant) && (
+
+               <div
             ref={userRef}
             className="relative"
             onMouseEnter={() => handleMouseEnter('user')}
@@ -129,12 +185,19 @@ const Header = () => {
             {isUserDropdown && (
               <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
                 <Link to='/patientList' className="block px-4 py-2 hover:bg-indigo-100">Patients List</Link>
+                <Link to='/addPatient' className="block px-4 py-2 hover:bg-indigo-100">Add Patient</Link>
               </div>
             )}
           </div>
 
+            )
+          }
+         
+
           {/* Complaints Dropdown */}
-          <div
+         {
+          isSuperAdmin && (
+             <div
             ref={complaintsRef}
             className="relative"
             onMouseEnter={() => handleMouseEnter("complaints")}
@@ -153,9 +216,15 @@ const Header = () => {
               </div>
             )}
           </div>
+          )
+         }
 
           {/* Appointments Dropdown */}
-          <div
+
+          {
+            (isDoctor || isAssistant) && (
+
+              <div
             ref={appointmentsRef}
             className="relative"
             onMouseEnter={() => handleMouseEnter('appointments')}
@@ -167,9 +236,14 @@ const Header = () => {
             {isAppointmentsDropdown && (
               <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
                 <Link to="/appoinmentsList" className="block px-4 py-2 hover:bg-indigo-100">All Appointments</Link>
+                <Link to="/bookAppointment" className="block px-4 py-2 hover:bg-indigo-100">Book Appointment</Link>
               </div>
             )}
           </div>
+
+            )
+          }
+          
 
           {/* Light/Dark Mode */}
           <FaRegMoon className="ml-4" />
@@ -186,7 +260,14 @@ const Header = () => {
             </button>
             {isProfileDropdown && (
               <div className="absolute mt-2 right-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
-                <a href="#" className="block px-4 py-2 hover:bg-indigo-100">My Details</a>
+
+                {isUser ? (
+                  <Link to = '/userProfile' className="block px-4 py-2 hover:bg-indigo-100">My Details</Link>
+                ) : (
+                  <Link to = '/doctorProfile' className="block px-4 py-2 hover:bg-indigo-100">My Details</Link>
+                )}
+               
+
                 <a href="#" className="block px-4 py-2 hover:bg-indigo-100">Logout</a>
               </div>
             )}
@@ -204,11 +285,29 @@ const Header = () => {
           >
             <button onClick={() => setMobileMenuOpen(false)} className="mb-4 text-xl">Close</button>
 
-            {/* Add Appointments Links to Mobile Menu */}
+            {/* Appointments Links */}
             <div>
               <p className="font-bold mb-2">Appointments</p>
-              <Link to="/appoinmentsList" className="block px-2 py-1 hover:bg-indigo-100 rounded">All Appointments</Link>
+              {isUser ? (
+                <>
+                  <Link to="/myAppointments" className="block px-2 py-1 hover:bg-indigo-100 rounded">My Appointments</Link>
+                  <Link to="/bookAppointment" className="block px-2 py-1 hover:bg-indigo-100 rounded">Book Appointment</Link>
+                </>
+              ) : (
+                <>
+                  <Link to="/appoinmentsList" className="block px-2 py-1 hover:bg-indigo-100 rounded">All Appointments</Link>
+                  <Link to="/bookAppointment" className="block px-2 py-1 hover:bg-indigo-100 rounded">Book Appointment</Link>
+                </>
+              )}
             </div>
+
+            {(isDoctor || isAssistant) && (
+              <div>
+                <p className="font-bold mb-2">Patients</p>
+                <Link to="/patientList" className="block px-2 py-1 hover:bg-indigo-100 rounded">Patients List</Link>
+                <Link to="/addPatient" className="block px-2 py-1 hover:bg-indigo-100 rounded">Add Patient</Link>
+              </div>
+            )}
           </motion.nav>
         )}
       </div>

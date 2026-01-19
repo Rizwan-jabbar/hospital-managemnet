@@ -34,13 +34,7 @@ const users =  [
     "email": "assistant2@hospital.com",
     "password": "Assistant456"
   },
-  {
-    "id": 6,
-    "role": "user",
-    "name": "Aliya Khan",
-    "email": "user1@gmail.com",
-    "password": "User12345"
-  },
+  
   {
     "id": 7,
     "role": "user",

@@ -1,61 +1,66 @@
 import { useState } from "react";
 import { FaSave, FaUser, FaHeartbeat, FaFileInvoiceDollar, FaUserMd, FaHospital, FaPhoneAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
-import sampleDoctors from "../../../assets/data/doctorsData";
+import { addPatient, getDoctors } from "../../../services/dataStore";
+import loginUser from "../../../assets/data/loginUser";
 
-function AddPatientForm({ onAdd }) {
+function AddPatientForm() {
   const initialData = {
-    patientId: "P-1001",
-    fullName: "Ali Khan",
-    fatherName: "Ahmed Khan",
-    gender: "Male",
-    age: 35,
-    dob: "1990-05-12",
-    cnic: "35202-1234567-1",
-    bloodGroup: "O+",
-    maritalStatus: "Married",
-    photo: "https://i.pravatar.cc/150?img=12",
+    patientId: "",
+    fullName: "",
+    fatherName: "",
+    gender: "",
+    age: "",
+    dob: "",
+    cnic: "",
+    bloodGroup: "",
+    maritalStatus: "",
+    photo: "",
 
-    mobile: "+92 300 1234567",
-    alternateMobile: "+92 301 7654321",
-    email: "ali.khan@email.com",
-    address: "Johar Town, Lahore",
-    city: "Lahore",
-    emergencyName: "Sara Khan",
-    emergencyNumber: "+92 333 9876543",
-    emergencyRelation: "Wife",
+    mobile: "",
+    alternateMobile: "",
+    email: "",
+    address: "",
+    city: "",
+    emergencyName: "",
+    emergencyNumber: "",
+    emergencyRelation: "",
 
-    bp: "120/80",
-    weight: "78 kg",
-    height: "5'9\"",
-    allergies: "Penicillin",
-    chronicDiseases: "Hypertension",
-    symptoms: "Chest pain, headache",
-    pastHistory: "High cholesterol",
-    surgeryHistory: "Angioplasty (2024)",
-    familyHistory: "Heart disease",
+    bp: "",
+    weight: "",
+    height: "",
+    allergies: "",
+    chronicDiseases: "",
+    symptoms: "",
+    pastHistory: "",
+    surgeryHistory: "",
+    familyHistory: "",
 
-    visitId: "V-9001",
-    visitDate: "2025-08-12",
-    department: "Cardiology",
-    doctor: 4,
-    reason: "Routine checkup",
-    token: 23,
-    visitStatus: "Completed",
+    visitId: "",
+    visitDate: "",
+    department: "",
+    doctorId: "",
+    doctor: "",
+    reason: "",
+    token: "",
+    visitStatus: "",
 
-    diagnosis: "Stable BP",
-    medicines: "Amlodipine 5mg",
-    dosage: "Once daily",
-    labTests: "Blood Test, ECG",
-    radiology: "ECG",
-    treatmentNotes: "Continue medication",
-    followUp: "2025-09-01",
+    diagnosis: "",
+    medicines: "",
+    dosage: "",
+    labTests: "",
+    radiology: "",
+    treatmentNotes: "",
+    followUp: "",
 
-    admitted: "No",
-    totalBill: "Rs. 7,300",
-    paymentStatus: "Paid",
-    insurance: "State Life",
-    recordStatus: "Active",
+    admitted: "",
+    totalBill: "",
+    paymentStatus: "",
+    insurance: "",
+    recordStatus: "",
+    medicalSummary: "",
+    visitsCount: "",
+    surgeriesCount: "",
   };
 
   const [formData, setFormData] = useState(initialData);
@@ -67,7 +72,25 @@ function AddPatientForm({ onAdd }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onAdd(formData);
+    const role = loginUser?.role || "user";
+    const doctors = getDoctors();
+    const assignedDoctorId = role === "doctor" || role === "assistant"
+      ? (loginUser?.doctorId || loginUser?.id)
+      : formData.doctorId || formData.doctor;
+
+    const patientId = formData.patientId || `P-${Math.floor(1000 + Math.random() * 9000)}`;
+    const payload = {
+      ...formData,
+      patientId,
+      doctorId: assignedDoctorId,
+      doctor: assignedDoctorId,
+      fullName: formData.fullName?.trim(),
+      visitsCount: formData.visitsCount ? Number(formData.visitsCount) : 0,
+      surgeriesCount: formData.surgeriesCount ? Number(formData.surgeriesCount) : 0,
+      paymentStatus: formData.paymentStatus || "Unpaid",
+      recordStatus: formData.recordStatus || "Active",
+    };
+    addPatient(payload);
     alert("Patient Saved!");
   };
 
@@ -77,8 +100,14 @@ function AddPatientForm({ onAdd }) {
   };
 
   return (
-    <motion.form {...hoverEffect} onSubmit={handleSubmit} className="max-w-6xl mx-auto bg-white p-6 rounded-2xl shadow space-y-6">
-      <h2 className="text-2xl font-bold flex items-center gap-2 text-blue-600"><FaUser /> Add / Edit Patient</h2>
+    <section className="page-section max-w-6xl mx-auto space-y-6">
+      <div>
+        <span className="gradient-chip">Patient Builder</span>
+        <h2 className="section-heading">Add / Edit Patient</h2>
+        <p className="section-subtext">Capture complete demographics, encounters, and billing info in one pass. Fields adjust automatically based on your role.</p>
+      </div>
+
+      <motion.form {...hoverEffect} onSubmit={handleSubmit} className="glass-card p-6 space-y-6">
 
       {/* Basic Information */}
       <h3 className="font-bold text-lg flex items-center gap-2 text-gray-700">Basic Information</h3>
@@ -137,10 +166,10 @@ function AddPatientForm({ onAdd }) {
           <option value="OPD">OPD</option>
           <option value="Emergency">Emergency</option>
         </select>
-        <select name="doctor" value={formData.doctor} onChange={handleChange} className="border p-2 rounded">
+        <select name="doctorId" value={formData.doctorId} onChange={handleChange} className="border p-2 rounded" disabled={loginUser?.role === "doctor" || loginUser?.role === "assistant"}>
           <option value="">Select Doctor</option>
-          {sampleDoctors.map(d => (
-            <option key={d.id} value={d.id}>{d.name} ({d.specialty})</option>
+          {getDoctors().map(d => (
+            <option key={d.id} value={d.id}>Dr. {d.firstName} {d.lastName} ({d.specialization})</option>
           ))}
         </select>
         <input name="reason" value={formData.reason} onChange={handleChange} placeholder="Reason for Visit" className="border p-2 rounded" />
@@ -176,8 +205,17 @@ function AddPatientForm({ onAdd }) {
         <input name="recordStatus" value={formData.recordStatus} onChange={handleChange} placeholder="Record Status" className="border p-2 rounded" />
       </div>
 
-      <motion.button whileHover={{ scale: 1.05, rotateX: -3, rotateY: 3 }} type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 flex items-center gap-2"><FaSave /> Save Patient</motion.button>
+      {/* Summary */}
+      <h3 className="font-bold text-lg flex items-center gap-2 text-indigo-600">Medical Summary</h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <textarea name="medicalSummary" value={formData.medicalSummary} onChange={handleChange} placeholder="Medical Summary" className="border p-2 rounded md:col-span-2" rows={3} />
+        <input name="visitsCount" type="number" value={formData.visitsCount} onChange={handleChange} placeholder="Number of Visits" className="border p-2 rounded" />
+        <input name="surgeriesCount" type="number" value={formData.surgeriesCount} onChange={handleChange} placeholder="Number of Surgeries" className="border p-2 rounded" />
+      </div>
+
+      <motion.button whileHover={{ scale: 1.05, rotateX: -3, rotateY: 3 }} type="submit" className="gradient-button flex items-center gap-2"><FaSave /> Save Patient</motion.button>
     </motion.form>
+    </section>
   );
 }
 

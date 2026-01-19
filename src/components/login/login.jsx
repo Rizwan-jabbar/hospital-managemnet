@@ -23,7 +23,7 @@ const Login = () => {
       
       setError('');
       // Login success
-      alert(`Login Successful!\nWelcome ${user.name} (${user.role})`);
+      alert(`Login Successful!\nWelcome ${user.fullName || user.name} (${user.role})`);
       localStorage.setItem('loginUser' , JSON.stringify(user))
       navigate('/')
       // TODO: Redirect based on role

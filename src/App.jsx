@@ -1,12 +1,15 @@
-import APPRoutes from "./appRoutes"
+import "./App.css";
+import APPRoutes from "./appRoutes";
+import { ensureSeedData } from "./services/dataStore";
 
-function App () {
+ensureSeedData();
+
+function App() {
   return (
-    <>
-
-    <APPRoutes/>
-    </>
-  )
+    <div className="background-canvas">
+      <APPRoutes />
+    </div>
+  );
 }
 
-export default App
+export default App;

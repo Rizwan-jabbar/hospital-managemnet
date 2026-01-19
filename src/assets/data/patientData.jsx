@@ -33,6 +33,7 @@ const patients = [
     visitId: "V-9001",
     visitDate: "12 Aug 2025",
     department: "Cardiology",
+    doctorId: 4,
     doctor: 4,
     reason: "Routine checkup",
     token: 23,
@@ -51,6 +52,9 @@ const patients = [
     paymentStatus: "Paid",
     insurance: "State Life",
     recordStatus: "Active",
+    medicalSummary: "Stable BP with controlled symptoms. Continue current medication and routine follow-up.",
+    visitsCount: 6,
+    surgeriesCount: 1,
   },
 
   {
@@ -87,6 +91,7 @@ const patients = [
     visitId: "V-9002",
     visitDate: "20 Aug 2025",
     department: "General Medicine",
+    doctorId: 2,
     doctor: 2,
     reason: "Weakness",
     token: 12,
@@ -105,6 +110,9 @@ const patients = [
     paymentStatus: "Paid",
     insurance: "None",
     recordStatus: "Active",
+    medicalSummary: "Iron deficiency anemia. Supplements prescribed and diet changes advised.",
+    visitsCount: 3,
+    surgeriesCount: 0,
   },
 
   {
@@ -141,6 +149,7 @@ const patients = [
     visitId: "V-9003",
     visitDate: "02 Sep 2025",
     department: "Endocrinology",
+    doctorId: 3,
     doctor: 3,
     reason: "Diabetes follow-up",
     token: 7,
@@ -159,6 +168,9 @@ const patients = [
     paymentStatus: "Unpaid",
     insurance: "Jubilee",
     recordStatus: "Active",
+    medicalSummary: "Type 2 diabetes with high glucose levels. Lifestyle changes and medication monitoring required.",
+    visitsCount: 5,
+    surgeriesCount: 0,
   },
 
   {
@@ -195,6 +207,7 @@ const patients = [
     visitId: "V-9004",
     visitDate: "05 Sep 2025",
     department: "Orthopedics",
+    doctorId: 1,
     doctor: 1,
     reason: "Back pain",
     token: 18,
@@ -213,6 +226,9 @@ const patients = [
     paymentStatus: "Paid",
     insurance: "EFU",
     recordStatus: "Active",
+    medicalSummary: "Muscle strain. Physiotherapy advised and pain management ongoing.",
+    visitsCount: 2,
+    surgeriesCount: 1,
   },
 ];
 

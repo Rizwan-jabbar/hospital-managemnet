@@ -56,6 +56,11 @@ const sampleDoctors = [
       linkedin: "https://linkedin.com/in/samina-qureshi",
       socialMedia: "@samina.assistant",
     },
+
+    loginDetails : {
+      email : 'doctor@gmail.com',
+      password : 'doctor123'
+    }
   },
 
   {

@@ -12,7 +12,8 @@ const users = [
     username: "doctor",
     password: "doctor123",
     role: "doctor",
-    fullName: "Dr. Ali Khan",
+    doctorId: 1,
+    fullName: "Dr. Ayesha Khan",
     email: "doctor@gmail.com",
     specialty: "Cardiology",
     phone: "+92 300 1112223",
@@ -22,9 +23,19 @@ const users = [
     username: "assistant1",
     password: "assist123",
     role: "assistant",
+    doctorId: 1,
     fullName: "Sara Malik",
     email: "assistant1@gmail.com",
     phone: "+92 300 3334445",
+  },
+
+  {
+    id: 6,
+    role: "user",
+    patientId: "P-1001",
+    fullName: "Aliya Khan",
+    email: "user1@gmail.com",
+    password: "User12345"
   },
 ];
 

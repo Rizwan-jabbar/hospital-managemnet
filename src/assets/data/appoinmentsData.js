@@ -7,6 +7,8 @@ const sampleAppointments = [
     date: "2026-01-10",
     time: "10:00 AM",
     status: "Pending",
+    fee: 2000,
+    paymentStatus: "Unpaid",
   },
   {
     id: 2,
@@ -15,6 +17,8 @@ const sampleAppointments = [
     date: "2026-01-12",
     time: "11:30 AM",
     status: "Booked",
+    fee: 1500,
+    paymentStatus: "Paid",
   },
   {
     id: 3,
@@ -23,6 +27,8 @@ const sampleAppointments = [
     date: "2026-01-15",
     time: "02:00 PM",
     status: "Completed",
+    fee: 1800,
+    paymentStatus: "Paid",
   },
 ];
 

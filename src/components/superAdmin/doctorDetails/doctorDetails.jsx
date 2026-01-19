@@ -3,7 +3,9 @@ import sampleDoctors from "../../../assets/data/doctorsData";
 import { motion } from "framer-motion";
 import { FiMail, FiPhone, FiMapPin, FiGlobe, FiLinkedin, FiUser, FiClock, FiDollarSign } from "react-icons/fi";
 import { FaEnvelope, FaPhone } from "react-icons/fa";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import loginUser from "../../../assets/data/loginUser";
+import BookAppointment from "../../appoinments/bookAppointment/bookAppointment";
 
 function DoctorDetails() {
   const { id } = useParams();
@@ -41,7 +43,7 @@ function DoctorDetails() {
   };
 
   const handleInputChange = (e) => {
-    setFormData({...formData, [e.target.name]: e.target.value});
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
@@ -52,6 +54,13 @@ function DoctorDetails() {
     setFormData({ name: "", email: "", date: "", message: "" });
     setShowModal(false);
   };
+
+  // prevent body scroll while modal is open; allow modal inner scrolling
+  useEffect(() => {
+    if (showModal) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
+    return () => { document.body.style.overflow = ''; };
+  }, [showModal]);
 
   return (
     <motion.div
@@ -128,13 +137,19 @@ function DoctorDetails() {
               </a>
 
               {/* Book Appointment Button */}
-              <button
-                onClick={() => setShowModal(true)}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow-md hover:bg-purple-700 transition-all duration-300"
-              >
-                <FiMail className="text-lg" />
-                Book Appointment
-              </button>
+              {
+                loginUser.role === 'user' && (
+                  <button
+                    onClick={() => setShowModal(true)}
+                    className="inline-flex items-center gap-2 px-6 py-3
+                 bg-purple-600 text-white font-semibold rounded-lg
+                  shadow-md hover:bg-purple-700 transition-all duration-300"
+                  >
+                    <FiMail className="text-lg" />
+                    Book Appointment
+                  </button>
+                )
+              }
             </div>
           </div>
         </div>
@@ -160,8 +175,8 @@ function DoctorDetails() {
 
         {/* here goes appoinment details */}
 
-        <motion.div 
-         className="mt-8 grid md:grid-cols-2 gap-6 text-gray-700"
+        <motion.div
+          className="mt-8 grid md:grid-cols-2 gap-6 text-gray-700"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
@@ -185,8 +200,8 @@ function DoctorDetails() {
         >
           <p><span className="font-semibold">Clinic:</span> {currentDoctor.clinicName}</p>
           <p><span className="font-semibold">Address:</span> {currentDoctor.clinicAddress}</p>
-          <p className="flex items-center gap-2"><FiClock className="text-blue-500"/> {currentDoctor.workingDays}, {currentDoctor.workingHours}</p>
-          <p className="flex items-center gap-2"><FiDollarSign className="text-blue-500"/> ₹{currentDoctor.consultationFee}</p>
+          <p className="flex items-center gap-2"><FiClock className="text-blue-500" /> {currentDoctor.workingDays}, {currentDoctor.workingHours}</p>
+          <p className="flex items-center gap-2"><FiDollarSign className="text-blue-500" /> ₹{currentDoctor.consultationFee}</p>
           <p><span className="font-semibold">Telemedicine:</span> {currentDoctor.telemedicine}</p>
         </motion.div>
 
@@ -197,8 +212,8 @@ function DoctorDetails() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
         >
-          <p className="flex items-center gap-2"><FiGlobe className="text-blue-500"/><a href={currentDoctor.website} target="_blank" className="underline text-blue-600">{currentDoctor.website}</a></p>
-          <p className="flex items-center gap-2"><FiLinkedin className="text-blue-500"/><a href={currentDoctor.linkedin} target="_blank" className="underline text-blue-600">{currentDoctor.linkedin}</a></p>
+          <p className="flex items-center gap-2"><FiGlobe className="text-blue-500" /><a href={currentDoctor.website} target="_blank" className="underline text-blue-600">{currentDoctor.website}</a></p>
+          <p className="flex items-center gap-2"><FiLinkedin className="text-blue-500" /><a href={currentDoctor.linkedin} target="_blank" className="underline text-blue-600">{currentDoctor.linkedin}</a></p>
           <p><span className="font-semibold">Social Media:</span> {currentDoctor.socialMedia}</p>
         </motion.div>
 
@@ -218,93 +233,53 @@ function DoctorDetails() {
         </motion.div>
 
         {/* Assistant Info */}
-        <motion.div className="mt-8">
-          <div className="bg-white shadow-lg rounded-2xl border border-gray-200 p-6">
-            <h3 className="text-2xl font-bold mb-4 text-gray-800">Assistant Info</h3>
-            <Link to={`/assistantsList/${currentDoctor.id}`}>
-              <div className="flex flex-col lg:flex-row items-center hover:scale-110 transition-all duration-500 ease-in-out gap-6 shadow-lg w-fit p-2 rounded-md bg-gray-100">
-                <img
-                  src={currentDoctor.assistant.profilePic}
-                  alt={`${currentDoctor.assistant.firstName} ${currentDoctor.assistant.lastName}`}
-                  className="w-24 h-24 object-cover rounded-full border border-gray-300"
-                />
-                <div className="space-y-1">
-                  <h4 className="text-xl font-semibold text-gray-800">
-                    {currentDoctor.assistant.firstName} {currentDoctor.assistant.lastName}
-                  </h4>
-                  <p className="flex items-center gap-2 text-gray-600">
-                    <FaPhone className="text-gray-500" /> {currentDoctor.assistant.contact}
-                  </p>
-                  <p className="flex items-center gap-2 text-gray-600">
-                    <FaEnvelope className="text-red-500" /> {currentDoctor.assistant.email}
-                  </p>
-                </div>
+        {
+          loginUser.role !== 'super-admin' && (
+            <motion.div className="mt-8">
+              <div className="bg-white shadow-lg rounded-2xl border border-gray-200 p-6">
+                <h3 className="text-2xl font-bold mb-4 text-gray-800">Assistant Info</h3>
+                <Link to={`/assistantsList/${currentDoctor.id}`}>
+                  <div className="flex flex-col lg:flex-row items-center hover:scale-110 transition-all duration-500 ease-in-out gap-6 shadow-lg w-fit p-2 rounded-md bg-gray-100">
+                    <img
+                      src={currentDoctor.assistant.profilePic}
+                      alt={`${currentDoctor.assistant.firstName} ${currentDoctor.assistant.lastName}`}
+                      className="w-24 h-24 object-cover rounded-full border border-gray-300"
+                    />
+                    <div className="space-y-1">
+                      <h4 className="text-xl font-semibold text-gray-800">
+                        {currentDoctor.assistant.firstName} {currentDoctor.assistant.lastName}
+                      </h4>
+                      <p className="flex items-center gap-2 text-gray-600">
+                        <FaPhone className="text-gray-500" /> {currentDoctor.assistant.contact}
+                      </p>
+                      <p className="flex items-center gap-2 text-gray-600">
+                        <FaEnvelope className="text-red-500" /> {currentDoctor.assistant.email}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
               </div>
-            </Link>
-          </div>
-        </motion.div>
+            </motion.div>
+          )
+        }
       </div>
 
       {/* ===== Appointment Modal ===== */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <motion.div 
-            initial={{ scale: 0.8, opacity: 0 }}
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-start justify-center z-50 overflow-y-auto">
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white rounded-xl p-6 w-full max-w-md shadow-lg relative"
+            className="bg-white rounded-xl p-6 w-full max-w-md shadow-lg relative mt-20 max-h-[80vh] overflow-auto"
           >
-            <h2 className="text-2xl font-bold mb-4">Book Appointment with Dr. {currentDoctor.lastName}</h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleInputChange}
-                placeholder="Your Name"
-                required
-                className="w-full border rounded-lg p-2"
-              />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                placeholder="Your Email"
-                required
-                className="w-full border rounded-lg p-2"
-              />
-              <input
-                type="date"
-                name="date"
-                value={formData.date}
-                onChange={handleInputChange}
-                required
-                className="w-full border rounded-lg p-2"
-              />
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleInputChange}
-                placeholder="Your Message"
-                rows="4"
-                className="w-full border rounded-lg p-2"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400 transition"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
-                >
-                  Submit
-                </button>
-              </div>
-            </form>
+            <button
+              onClick={() => setShowModal(false)}
+              aria-label="Close"
+              className="absolute z-40 top-3 right-3 w-9 h-9 rounded-full
+               bg-gray-400 hover:bg-gray-200 flex items-center justify-center
+                text-gray-700"
+            >×</button>
+            <BookAppointment />
           </motion.div>
         </div>
       )}

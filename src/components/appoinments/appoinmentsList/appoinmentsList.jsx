@@ -7,9 +7,8 @@ import {
   FiCalendar,
   FiUsers,
 } from "react-icons/fi";
-import sampleDoctors from "../../../assets/data/doctorsData";
-import patients from "../../../assets/data/patientData";
-import sampleAppointments from "../../../assets/data/appoinmentsData";
+import { getAppointments, getDoctors, getPatients } from "../../../services/dataStore";
+import loginUser from "../../../assets/data/loginUser";
 
 
 
@@ -22,21 +21,35 @@ const statusIcons = {
 
 function AppointmentsList() {
   const [filter, setFilter] = useState("All");
+  const doctors = getDoctors();
+  const patients = getPatients();
+  const role = loginUser?.role || "user";
+  const doctorId = loginUser?.doctorId || loginUser?.id;
+  const patientId = loginUser?.patientId || loginUser?.id;
 
-  const filteredAppointments = sampleAppointments.filter((app) =>
+  let scopedAppointments = getAppointments();
+  if (role === "doctor" || role === "assistant") {
+    scopedAppointments = scopedAppointments.filter((a) => String(a.doctorId) === String(doctorId));
+  } else if (role === "user") {
+    scopedAppointments = scopedAppointments.filter((a) => String(a.patientId) === String(patientId));
+  }
+
+  const filteredAppointments = scopedAppointments.filter((app) =>
     filter === "All" ? true : app.status === filter
   );
 
   return (
-    <div className="max-w-6xl mx-auto p-6 mt-12">
+    <section className="page-section space-y-8">
       {/* ===== Header ===== */}
-      <motion.h1
+      <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-3xl font-bold mb-6 text-gray-800"
+        className="flex flex-col gap-3"
       >
-        Appointments
-      </motion.h1>
+        <span className="gradient-chip">Unified Schedule</span>
+        <h1 className="section-heading mb-0">Appointments</h1>
+        <p className="section-subtext">Role-aware list with status chips, payment context, and deep links into patient & doctor detail screens.</p>
+      </motion.div>
 
       {/* ===== Filter Tabs ===== */}
       <div className="flex flex-wrap gap-3 mb-8 bg-gray-100 p-2 rounded-2xl w-fit">
@@ -62,16 +75,17 @@ function AppointmentsList() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="overflow-x-auto bg-white rounded-2xl shadow-lg"
+        className="glass-card overflow-x-auto frosted-table"
       >
         <table className="w-full">
-          <thead className="bg-gray-50">
+          <thead>
             <tr>
               <th className="p-4 text-left text-gray-600 font-semibold">Patient</th>
               <th className="p-4 text-left text-gray-600 font-semibold">Doctor</th>
               <th className="p-4 text-left text-gray-600 font-semibold">Date</th>
               <th className="p-4 text-left text-gray-600 font-semibold">Time</th>
               <th className="p-4 text-left text-gray-600 font-semibold">Status</th>
+              <th className="p-4 text-left text-gray-600 font-semibold">Payment</th>
               <th className="p-4 text-left text-gray-600 font-semibold">Action</th>
             </tr>
           </thead>
@@ -85,7 +99,7 @@ function AppointmentsList() {
               </tr>
             ) : (
               filteredAppointments.map((app) => {
-                const doctor = sampleDoctors.find((doc) => doc.id === app.doctorId);
+                const doctor = doctors.find((doc) => doc.id === app.doctorId);
                 const patient = patients.find((p) => p.patientId === app.patientId);
 
                 return (
@@ -159,6 +173,13 @@ function AppointmentsList() {
                       </span>
                     </td>
 
+                    {/* Payment */}
+                    <td className="p-4">
+                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${app.paymentStatus === "Paid" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>
+                        {app.paymentStatus || "Unpaid"}
+                      </span>
+                    </td>
+
                     <td className="p-4">
                       <Link
                         to={`/appoinmentsList/${app.id}`}
@@ -175,7 +196,7 @@ function AppointmentsList() {
           </tbody>
         </table>
       </motion.div>
-    </div>
+    </section>
   );
 }
 
