@@ -6,6 +6,7 @@ import { FaEnvelope, FaPhone } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import loginUser from "../../../assets/data/loginUser";
 import BookAppointment from "../../appoinments/bookAppointment/bookAppointment";
+import DoctorReviews from "./doctorReviews";
 
 function DoctorDetails() {
   const { id } = useParams();
@@ -20,6 +21,8 @@ function DoctorDetails() {
   const currentDoctor = sampleDoctors.find(
     (dr) => dr.id.toString() === id.toString()
   );
+
+  const doctorIdString = currentDoctor?.id?.toString() || "";
 
   if (!currentDoctor)
     return (
@@ -175,7 +178,9 @@ function DoctorDetails() {
 
         {/* here goes appoinment details */}
 
-        <motion.div
+       {
+        loginUser.role === 'super-admin' && (
+           <motion.div
           className="mt-8 grid md:grid-cols-2 gap-6 text-gray-700"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -190,6 +195,8 @@ function DoctorDetails() {
           </ul>
 
         </motion.div>
+        )
+       }
 
         {/* Clinic info */}
         <motion.div
@@ -262,6 +269,13 @@ function DoctorDetails() {
             </motion.div>
           )
         }
+
+        <DoctorReviews
+          doctorId={doctorIdString}
+          doctorName={`${currentDoctor.firstName} ${currentDoctor.lastName}`}
+          canReview={loginUser.role === 'user'}
+          initialReviews={currentDoctor.reviews || []}
+        />
       </div>
 
       {/* ===== Appointment Modal ===== */}

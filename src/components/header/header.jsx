@@ -94,16 +94,16 @@ const Header = () => {
               {isAdminDropdown && (
                 <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
                   <NavLink to='/doctorsList' className="block px-4 py-2 hover:bg-indigo-100">
-                  {isSuperAdmin ? 'doctors' : 'find a doctor'}
+                    {isSuperAdmin ? 'doctors' : 'find a doctor'}
                   </NavLink>
-                 {isSuperAdmin && (
+                  {isSuperAdmin && (
                     <div className="">
-                       <NavLink to='/addDoctor' className="block px-4 py-2 hover:bg-indigo-100">Add Doctor</NavLink>
-                  <a href="#" className="block px-4 py-2 hover:bg-indigo-100">New Admins</a>
-                  <a href="#" className="block px-4 py-2 hover:bg-indigo-100">Pending Admins</a>
+                      <NavLink to='/addDoctor' className="block px-4 py-2 hover:bg-indigo-100">Add Doctor</NavLink>
+                      <a href="#" className="block px-4 py-2 hover:bg-indigo-100">New Admins</a>
+                      <a href="#" className="block px-4 py-2 hover:bg-indigo-100">Pending Admins</a>
                     </div>
                   )
-                 }
+                  }
                 </div>
               )}
             </div>
@@ -112,35 +112,35 @@ const Header = () => {
 
           {/* here my appoinents for users only */}
 
-         {/* Here My Appointments for users only */}
-{isUser && (
-  <div
-    ref={appointmentsRef}
-    className="relative"
-    onMouseEnter={() => handleMouseEnter('appointments')}
-    onMouseLeave={() => handleMouseLeave('appointments')}
-  >
-    <button className="flex items-center space-x-1 hover:text-indigo-600">
-      <FaCalendarAlt /> <span>Appointments</span>
-    </button>
-    {isAppointmentsDropdown && (
-      <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
-        <Link
-          to="/myAppointments"
-          className="block px-4 py-2 hover:bg-indigo-100"
-        >
-          My Appointments
-        </Link>
-        <Link
-          to="/bookAppointment"
-          className="block px-4 py-2 hover:bg-indigo-100"
-        >
-          Book Appointment
-        </Link>
-      </div>
-    )}
-  </div>
-)}
+          {/* Here My Appointments for users only */}
+          {isUser && (
+            <div
+              ref={appointmentsRef}
+              className="relative"
+              onMouseEnter={() => handleMouseEnter('appointments')}
+              onMouseLeave={() => handleMouseLeave('appointments')}
+            >
+              <button className="flex items-center space-x-1 hover:text-indigo-600">
+                <FaCalendarAlt /> <span>Appointments</span>
+              </button>
+              {isAppointmentsDropdown && (
+                <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
+                  <Link
+                    to="/myAppointments"
+                    className="block px-4 py-2 hover:bg-indigo-100"
+                  >
+                    My Appointments
+                  </Link>
+                  <Link
+                    to="/bookAppointment"
+                    className="block px-4 py-2 hover:bg-indigo-100"
+                  >
+                    Book Appointment
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
 
 
           {/* Assistants Dropdown */}
@@ -148,76 +148,86 @@ const Header = () => {
             isDoctor && (
 
               <div
-            ref={assistantRef}
-            className="relative"
-            onMouseEnter={() => handleMouseEnter('assistant')}
-            onMouseLeave={() => handleMouseLeave('assistant')}
-          >
-            <button className="flex items-center space-x-1 hover:text-indigo-600">
-              <FaUsers /> <span>Assistants</span>
-            </button>
-            {isAssistantDropdown && (
-              <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
-                <Link to='/assistantsList' className="block px-4 py-2 hover:bg-indigo-100">
-                  My Assistant
-                </Link>
+                ref={assistantRef}
+                className="relative"
+                onMouseEnter={() => handleMouseEnter('assistant')}
+                onMouseLeave={() => handleMouseLeave('assistant')}
+              >
+                <button className="flex items-center space-x-1 hover:text-indigo-600">
+                  <FaUsers /> <span>Assistants</span>
+                </button>
+                {isAssistantDropdown && (
+                  <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
+                    <Link to='/assistantsList' className="block px-4 py-2 hover:bg-indigo-100">
+                      My Assistant
+                    </Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
             )
           }
-          
+
 
           {/* patients Dropdown */}
           {
             (isDoctor || isAssistant) && (
 
-               <div
-            ref={userRef}
-            className="relative"
-            onMouseEnter={() => handleMouseEnter('user')}
-            onMouseLeave={() => handleMouseLeave('user')}
-          >
-            <button className="flex items-center space-x-1 hover:text-indigo-600">
-              <FaUser /> <span>Patients</span>
-            </button>
-            {isUserDropdown && (
-              <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
-                <Link to='/patientList' className="block px-4 py-2 hover:bg-indigo-100">Patients List</Link>
-                <Link to='/addPatient' className="block px-4 py-2 hover:bg-indigo-100">Add Patient</Link>
+              <div
+                ref={userRef}
+                className="relative"
+                onMouseEnter={() => handleMouseEnter('user')}
+                onMouseLeave={() => handleMouseLeave('user')}
+              >
+                <button className="flex items-center space-x-1 hover:text-indigo-600">
+                  <FaUser /> <span>Patients</span>
+                </button>
+                {isUserDropdown && (
+                  <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
+                    <Link to='/patientList' className="block px-4 py-2 hover:bg-indigo-100">Patients List</Link>
+                    <Link to='/addPatient' className="block px-4 py-2 hover:bg-indigo-100">Add Patient</Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
             )
           }
-         
+
 
           {/* Complaints Dropdown */}
-         {
-          isSuperAdmin && (
-             <div
-            ref={complaintsRef}
-            className="relative"
-            onMouseEnter={() => handleMouseEnter("complaints")}
-            onMouseLeave={() => handleMouseLeave("complaints")}
-          >
-            <button className="hover:text-indigo-600 flex items-center space-x-1">
-              <FaBell /> <span>Complaints</span>
-            </button>
-            {isComplaintsDropdown && (
-              <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
-                <Link to="/complaintsList" className="block px-4 py-2 hover:bg-indigo-100">All Complaints</Link>
-                <Link to="/addComplain" className="block px-4 py-2 hover:bg-indigo-100">Add Complaint</Link>
-                <Link to="/pendingComplaints" className="block px-4 py-2 hover:bg-indigo-100">Pending Complaints</Link>
-                <Link to="/solvedComplaints" className="block px-4 py-2 hover:bg-indigo-100">Solved Complaints</Link>
-                <Link to="/complaints/reports" className="block px-4 py-2 hover:bg-indigo-100">Reports</Link>
+          {
+            isUser && (
+              <div
+                ref={complaintsRef}
+                className="relative"
+                onMouseEnter={() => handleMouseEnter("complaints")}
+                onMouseLeave={() => handleMouseLeave("complaints")}
+              >
+                <button className="hover:text-indigo-600 flex items-center space-x-1">
+                  <FaBell /> <span>Complaints</span>
+                </button>
+                {isComplaintsDropdown && (
+                  <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
+                    <Link to="/complaintsList" className="block px-4 py-2 hover:bg-indigo-100">{isSuperAdmin ? 'All complaints' : 'My complaints'}</Link>
+                    {
+                      isUser && (
+                        <Link to="/addComplain" className="block px-4 py-2 hover:bg-indigo-100">Add Complaint</Link>
+                      )
+                    }
+                    {
+                      isSuperAdmin && (
+                        <>
+                          <Link to="/pendingComplaints" className="block px-4 py-2 hover:bg-indigo-100">Pending Complaints</Link>
+                          <Link to="/solvedComplaints" className="block px-4 py-2 hover:bg-indigo-100">Solved Complaints</Link>
+                        </>
+                      )
+                    }
+                    <Link to="/complaints/reports" className="block px-4 py-2 hover:bg-indigo-100">Reports</Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          )
-         }
+            )
+          }
 
           {/* Appointments Dropdown */}
 
@@ -225,25 +235,25 @@ const Header = () => {
             (isDoctor || isAssistant) && (
 
               <div
-            ref={appointmentsRef}
-            className="relative"
-            onMouseEnter={() => handleMouseEnter('appointments')}
-            onMouseLeave={() => handleMouseLeave('appointments')}
-          >
-            <button className="hover:text-indigo-600 flex items-center space-x-1">
-              <FaCalendarAlt /> <span>Appointments</span>
-            </button>
-            {isAppointmentsDropdown && (
-              <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
-                <Link to="/appoinmentsList" className="block px-4 py-2 hover:bg-indigo-100">All Appointments</Link>
-                <Link to="/bookAppointment" className="block px-4 py-2 hover:bg-indigo-100">Book Appointment</Link>
+                ref={appointmentsRef}
+                className="relative"
+                onMouseEnter={() => handleMouseEnter('appointments')}
+                onMouseLeave={() => handleMouseLeave('appointments')}
+              >
+                <button className="hover:text-indigo-600 flex items-center space-x-1">
+                  <FaCalendarAlt /> <span>Appointments</span>
+                </button>
+                {isAppointmentsDropdown && (
+                  <div className="absolute mt-2 left-0 bg-white text-gray-800 shadow-lg rounded-md w-52 py-2 z-50">
+                    <Link to="/appoinmentsList" className="block px-4 py-2 hover:bg-indigo-100">All Appointments</Link>
+                    <Link to="/bookAppointment" className="block px-4 py-2 hover:bg-indigo-100">Book Appointment</Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
             )
           }
-          
+
 
           {/* Light/Dark Mode */}
           <FaRegMoon className="ml-4" />
@@ -262,11 +272,11 @@ const Header = () => {
               <div className="absolute mt-2 right-0 bg-white text-gray-800 shadow-lg rounded-md w-48 py-2 z-50">
 
                 {isUser ? (
-                  <Link to = '/userProfile' className="block px-4 py-2 hover:bg-indigo-100">My Details</Link>
+                  <Link to='/userProfile' className="block px-4 py-2 hover:bg-indigo-100">My Details</Link>
                 ) : (
-                  <Link to = '/doctorProfile' className="block px-4 py-2 hover:bg-indigo-100">My Details</Link>
+                  <Link to='/doctorProfile' className="block px-4 py-2 hover:bg-indigo-100">My Details</Link>
                 )}
-               
+
 
                 <a href="#" className="block px-4 py-2 hover:bg-indigo-100">Logout</a>
               </div>

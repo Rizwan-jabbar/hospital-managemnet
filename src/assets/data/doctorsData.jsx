@@ -39,6 +39,25 @@ const sampleDoctors = [
       completed: 45,
     },
 
+    reviews: [
+      {
+        id: "REV-1-01",
+        doctorId: "1",
+        reviewerName: "Nadia Rahman",
+        rating: 5,
+        comment: "Dr. Ayesha patiently explained every test result and calmed my worries.",
+        createdAt: "05 Jan 2026",
+      },
+      {
+        id: "REV-1-02",
+        doctorId: "1",
+        reviewerName: "Kamran Iqbal",
+        rating: 4,
+        comment: "Efficient visit and friendly staff, though the wait was about 15 minutes.",
+        createdAt: "12 Jan 2026",
+      },
+    ],
+
     assistant: {
       firstName: "Samina",
       lastName: "Qureshi",
@@ -102,6 +121,25 @@ const sampleDoctors = [
       completed: 38,
     },
 
+    reviews: [
+      {
+        id: "REV-2-01",
+        doctorId: "2",
+        reviewerName: "Shazia Farooq",
+        rating: 4,
+        comment: "Ali sahib provided a clear skincare routine that worked in a week.",
+        createdAt: "03 Jan 2026",
+      },
+      {
+        id: "REV-2-02",
+        doctorId: "2",
+        reviewerName: "Arsalan Memon",
+        rating: 5,
+        comment: "Appreciated the honest advice and minimal medicines prescribed.",
+        createdAt: "15 Jan 2026",
+      },
+    ],
+
     assistant: {
       firstName: "Bilal",
       lastName: "Shah",
@@ -159,6 +197,25 @@ const sampleDoctors = [
       pending: 12,
       completed: 40,
     },
+
+    reviews: [
+      {
+        id: "REV-3-01",
+        doctorId: "3",
+        reviewerName: "Uzma Sheikh",
+        rating: 5,
+        comment: "Neurology follow-up was thorough and she remembered past details.",
+        createdAt: "09 Jan 2026",
+      },
+      {
+        id: "REV-3-02",
+        doctorId: "3",
+        reviewerName: "Irfan Lodhi",
+        rating: 4,
+        comment: "Great diagnosis but parking outside the clinic can be tricky.",
+        createdAt: "16 Jan 2026",
+      },
+    ],
 
     assistant: {
       firstName: "Hina",
@@ -218,6 +275,25 @@ const sampleDoctors = [
       completed: 52,
     },
 
+    reviews: [
+      {
+        id: "REV-4-01",
+        doctorId: "4",
+        reviewerName: "Beenish Javed",
+        rating: 5,
+        comment: "Helped me recover quickly from a sports injury with a clear plan.",
+        createdAt: "02 Jan 2026",
+      },
+      {
+        id: "REV-4-02",
+        doctorId: "4",
+        reviewerName: "Haider Ali",
+        rating: 4,
+        comment: "Clinic was busy but he still answered every question patiently.",
+        createdAt: "13 Jan 2026",
+      },
+    ],
+
     assistant: {
       firstName: "Usman",
       lastName: "Khan",
@@ -275,6 +351,25 @@ const sampleDoctors = [
       pending: 9,
       completed: 35,
     },
+
+    reviews: [
+      {
+        id: "REV-5-01",
+        doctorId: "5",
+        reviewerName: "Rida Masood",
+        rating: 5,
+        comment: "Made me feel comfortable during the consultation and follow-up.",
+        createdAt: "06 Jan 2026",
+      },
+      {
+        id: "REV-5-02",
+        doctorId: "5",
+        reviewerName: "Nauman Rauf",
+        rating: 4,
+        comment: "Helpful tips for prenatal care; staff could be more punctual though.",
+        createdAt: "17 Jan 2026",
+      },
+    ],
 
     assistant: {
       firstName: "Adeel",
@@ -334,6 +429,25 @@ const sampleDoctors = [
       completed: 44,
     },
 
+    reviews: [
+      {
+        id: "REV-6-01",
+        doctorId: "6",
+        reviewerName: "Sameer Qureshi",
+        rating: 5,
+        comment: "Explained heart medication side effects clearly and adjusted dosage.",
+        createdAt: "04 Jan 2026",
+      },
+      {
+        id: "REV-6-02",
+        doctorId: "6",
+        reviewerName: "Mehwish Tariq",
+        rating: 4,
+        comment: "Friendly demeanor and attentive follow-ups via phone.",
+        createdAt: "18 Jan 2026",
+      },
+    ],
+
     assistant: {
       firstName: "Nadia",
       lastName: "Khan",
@@ -391,6 +505,25 @@ const sampleDoctors = [
       pending: 11,
       completed: 35,
     },
+
+    reviews: [
+      {
+        id: "REV-7-01",
+        doctorId: "7",
+        reviewerName: "Sundus Imran",
+        rating: 4,
+        comment: "Skin regimen worked but required strict routine; worth it.",
+        createdAt: "07 Jan 2026",
+      },
+      {
+        id: "REV-7-02",
+        doctorId: "7",
+        reviewerName: "Talha Mahmood",
+        rating: 5,
+        comment: "Appreciated the aftercare instructions and quick responses on phone.",
+        createdAt: "12 Jan 2026",
+      },
+    ],
 
     assistant: {
       firstName: "Faisal",
@@ -450,6 +583,25 @@ const sampleDoctors = [
       completed: 60,
     },
 
+    reviews: [
+      {
+        id: "REV-8-01",
+        doctorId: "8",
+        reviewerName: "Yusra Khalid",
+        rating: 5,
+        comment: "Expert advice for my knee rehab with clear exercise videos shared.",
+        createdAt: "01 Jan 2026",
+      },
+      {
+        id: "REV-8-02",
+        doctorId: "8",
+        reviewerName: "Furqan Saleem",
+        rating: 4,
+        comment: "Professional approach but appointments fill up fast—book early!",
+        createdAt: "14 Jan 2026",
+      },
+    ],
+
     assistant: {
       firstName: "Kiran",
       lastName: "Ahmed",
@@ -508,6 +660,25 @@ const sampleDoctors = [
       completed: 42,
     },
 
+    reviews: [
+      {
+        id: "REV-9-01",
+        doctorId: "9",
+        reviewerName: "Hadia Rauf",
+        rating: 5,
+        comment: "Great with kids and kept the consultation playful yet informative.",
+        createdAt: "08 Jan 2026",
+      },
+      {
+        id: "REV-9-02",
+        doctorId: "9",
+        reviewerName: "Jibran Faisal",
+        rating: 4,
+        comment: "Vaccination visit went smoothly though parking was limited.",
+        createdAt: "19 Jan 2026",
+      },
+    ],
+
     assistant: {
       firstName: "Sadia",
       lastName: "Hassan",
@@ -565,6 +736,25 @@ const sampleDoctors = [
       pending: 13,
       completed: 42,
     },
+
+    reviews: [
+      {
+        id: "REV-10-01",
+        doctorId: "10",
+        reviewerName: "Mahnoor Abbas",
+        rating: 5,
+        comment: "Helped diagnose my migraines quickly with a practical treatment plan.",
+        createdAt: "10 Jan 2026",
+      },
+      {
+        id: "REV-10-02",
+        doctorId: "10",
+        reviewerName: "Laiba Jamil",
+        rating: 4,
+        comment: "Clinic ambiance is calm and the doctor follows up over email.",
+        createdAt: "18 Jan 2026",
+      },
+    ],
 
     assistant: {
       firstName: "Zoya",

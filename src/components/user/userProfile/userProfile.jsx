@@ -12,11 +12,85 @@ import {
     FaClipboardList,
     FaUserMd,
 } from "react-icons/fa";
-import patients from "../../../assets/data/patientData.jsx";
-import doctors from "../../../assets/data/doctorsData.jsx";
-import appointments from "../../../assets/data/appoinmentsData.js";
 import MyAppointments from "../../appoinments/myAppointments/myAppointments.jsx";
 import { useParams } from "react-router-dom";
+
+// Dummy data used until dynamic data wiring is available
+const patients = [
+    {
+        patientId: "PT-001",
+        fullName: "Amaan Khan",
+        photo: "https://picsum.photos/200?patient",
+        doctor: "DR-001",
+        age: 29,
+        bloodGroup: "O+",
+        recordStatus: "Active",
+        visitStatus: "Follow-up",
+        fatherName: "Imran Khan",
+        gender: "Male",
+        dob: "12 Jan 1997",
+        cnic: "35202-1234567-8",
+        maritalStatus: "Married",
+        mobile: "+92 300 1234567",
+        email: "amaan.khan@example.com",
+        address: "34 Garden Street",
+        city: "Lahore",
+        emergencyName: "Sara Khan",
+        emergencyRelation: "Wife",
+        emergencyNumber: "+92 321 9876543",
+        alternateMobile: "+92 300 7654321",
+        admitted: "No",
+        insurance: "Alpha Health",
+        paymentStatus: "Cleared",
+        bp: "120/80",
+        weight: "78 kg",
+        height: "178 cm",
+        allergies: "Peanuts",
+        chronicDiseases: "Hypertension",
+        pastHistory: "Asthma",
+        surgeryHistory: "Appendectomy (2018)",
+        familyHistory: "Diabetes",
+        medicines: "Amlodipine",
+        dosage: "5mg daily",
+        visitId: "VIS-9082",
+        visitDate: "10 Jan 2026",
+        department: "Cardiology",
+        reason: "Routine Checkup",
+        totalBill: "PKR 5,000",
+    },
+];
+
+const doctors = [
+    { id: "DR-001", firstName: "Sana", lastName: "Rashid" },
+    { id: "DR-002", firstName: "Omar", lastName: "Farooq" },
+];
+
+const appointments = [
+    {
+        id: "APT-2001",
+        patientId: "PT-001",
+        doctorId: "DR-001",
+        date: "05 Jan 2026",
+        time: "09:30 AM",
+        status: "Completed",
+    },
+    {
+        id: "APT-2007",
+        patientId: "PT-001",
+        doctorId: "DR-002",
+        date: "15 Jan 2026",
+        time: "01:15 PM",
+        status: "Pending",
+    },
+    {
+        id: "APT-2010",
+        patientId: "PT-001",
+        doctorId: "DR-001",
+        date: "28 Jan 2026",
+        time: "11:00 AM",
+        status: "Booked",
+    },
+];
 
 const SectionCard = ({ title, icon: Icon, badge, children, className = "" }) => (
     <section className={`bg-white rounded-3xl shadow-lg p-4 sm:p-6 border border-slate-100 w-full ${className}`}>
